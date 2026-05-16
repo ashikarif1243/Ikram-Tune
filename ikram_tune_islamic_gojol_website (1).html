@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ikram Tune | Islamic Gojol Channel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#071313;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+  url('https://images.unsplash.com/photo-1542816417-0983c9c9ad53?q=80&w=1974&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+
+.hero-content{
+  max-width:850px;
+}
+
+.hero h1{
+  font-size:75px;
+  color:#f6d365;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:20px;
+  color:#ddd;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+/* BUTTON */
+
+.button-group{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-block;
+  padding:15px 35px;
+  border-radius:50px;
+  text-decoration:none;
+  background:#f6d365;
+  color:#111;
+  font-weight:600;
+  transition:.4s;
+  border:none;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:white;
+  transform:translateY(-5px);
+}
+
+.delete-btn{
+  margin-top:15px;
+  background:#ff4d4d;
+  color:white;
+  width:100%;
+}
+
+.delete-btn:hover{
+  background:#ff1a1a;
+}
+
+/* SECTION */
+
+.section{
+  padding:90px 8%;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.title h2{
+  font-size:42px;
+  color:#f6d365;
+  margin-bottom:12px;
+}
+
+.title p{
+  color:#aaa;
+}
+
+/* CARDS */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.slider-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.arrow-btn{
+  width:55px;
+  height:55px;
+  border:none;
+  border-radius:50%;
+  background:#f6d365;
+  color:#111;
+  font-size:28px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.arrow-btn:hover{
+  transform:scale(1.1);
+  background:white;
+}
+
+.card{
+  background:#0f1d1d;
+  border-radius:22px;
+  overflow:hidden;
+  transition:.4s;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card-content h3{
+  color:#f6d365;
+  margin-bottom:10px;
+  font-size:24px;
+}
+
+.card-content p{
+  color:#bbb;
+  line-height:1.7;
+  font-size:15px;
+}
+
+/* ADD FORM */
+
+.add-box{
+  max-width:700px;
+  margin:70px auto 0;
+  background:#0f1d1d;
+  padding:30px;
+  border-radius:20px;
+}
+
+.add-box h3{
+  text-align:center;
+  margin-bottom:25px;
+  color:#f6d365;
+  font-size:30px;
+}
+
+.input-box{
+  margin-bottom:20px;
+}
+
+.input-box input,
+.input-box textarea{
+  width:100%;
+  padding:15px;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  background:#132424;
+  color:white;
+  font-size:15px;
+}
+
+.input-box textarea{
+  height:120px;
+  resize:none;
+}
+
+/* FILE INPUT */
+
+.file-input{
+  background:#132424;
+  padding:15px;
+  border-radius:12px;
+  color:white;
+  width:100%;
+}
+
+/* YOUTUBE */
+
+.youtube{
+  background:#0d1818;
+  padding:70px 30px;
+  border-radius:30px;
+  text-align:center;
+}
+
+.youtube h2{
+  font-size:45px;
+  margin-bottom:15px;
+  color:#f6d365;
+}
+
+.youtube p{
+  color:#ccc;
+  margin-bottom:30px;
+}
+
+/* FOOTER */
+
+footer{
+  background:#050b0b;
+  text-align:center;
+  padding:30px;
+  color:#888;
+  border-top:1px solid rgba(255,255,255,.05);
+  margin-top:80px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+  .cards{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:45px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+
+  .title h2{
+    font-size:32px;
+  }
+
+  .youtube h2{
+    font-size:34px;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1>Ikram Tune</h1>
+
+    <p>
+      ইসলামিক গজল, নাশিদ এবং হৃদয় ছুঁয়ে যাওয়া ঈমানি সুরের এক সুন্দর প্ল্যাটফর্ম।
+      প্রতিদিন নতুন নতুন ইসলামিক কনটেন্ট উপভোগ করুন।
+    </p>
+
+    <div class="button-group">
+
+      <a href="https://www.youtube.com/@IkramTune1243"
+         target="_blank"
+         class="btn">
+         Subscribe Channel
+      </a>
+
+      <a href="https://www.facebook.com/profile.php?id=61580694189639"
+         target="_blank"
+         class="btn">
+         Follow Facebook
+      </a>
+
+      <a href="#singer" class="btn">
+         View Singer
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="slider-header">
+
+    <div class="title" style="margin-bottom:0; text-align:left;">
+      <h2>Ikram's Gojol</h2>
+
+    <p>
+      আমাদের জনপ্রিয় ইসলামিক গজল সমূহ
+    </p>
+
+    </div>
+
+    <button class="arrow-btn" onclick="openGojolPage()">
+      >
+    </button>
+
+  </div>
+
+  <div style="text-align:center; margin-bottom:40px;">
+
+    <button class="btn" onclick="toggleGojolBox()" id="gojolToggleBtn">
+      + Add Gojol
+    </button>
+
+  </div>
+
+  <div class="add-box" id="gojolBox" style="display:none; margin-bottom:50px;">
+
+    <h3>Add New Gojol</h3>
+
+    <div class="input-box">
+      <input type="text" id="gojolTitle" placeholder="Gojol Title">
+    </div>
+
+    <div class="input-box">
+      <textarea id="gojolDesc" placeholder="Gojol Description"></textarea>
+    </div>
+
+    
+
+    <div class="input-box">
+      <input type="text" id="gojolVideo" placeholder="Paste YouTube Video Link">
+    </div>
+
+    <button class="btn" onclick="addGojol()">
+      Add Gojol
+    </button>
+
+  </div>
+
+  <div class="cards" id="gojolContainer">
+
+    <div class="card">
+
+      <a href="https://www.youtube.com/@IkramTune1243" target="_blank">
+        <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?q=80&w=1974&auto=format&fit=crop">
+      </a>
+
+      <div class="card-content">
+
+        <h3>রওজা পাক</h3>
+
+        <p>
+          মদিনার ভালোবাসায় ভরা আবেগপূর্ণ ইসলামিক গজল।
+        </p>
+
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Gojol
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <a href="https://www.youtube.com/@IkramTune1243" target="_blank">
+        <img src="https://images.unsplash.com/photo-1570206350881-96f90d3f0d2d?q=80&w=1974&auto=format&fit=crop">
+      </a>
+
+      <div class="card-content">
+
+        <h3>নবীর প্রেম</h3>
+
+        <p>
+          রাসূল (সাঃ) এর ভালোবাসায় হৃদয় জুড়ানো সুর।
+        </p>
+
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Gojol
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <a href="https://www.youtube.com/@IkramTune1243" target="_blank">
+        <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=1974&auto=format&fit=crop">
+      </a>
+
+      <div class="card-content">
+
+        <h3>মদিনার পথে</h3>
+
+        <p>
+          আত্মাকে শান্তি দেয় এমন ইসলামিক পরিবেশনা।
+        </p>
+
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Gojol
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="section" id="gojolPage" style="display:none; min-height:100vh;">
+
+<h2 style="text-align:center; color:#f6d365; margin-bottom:40px; font-size:45px;">All Gojol</h2>
+
+<div class="cards" id="moreGojol">
+
+    <div class="card">
+      <a href="https://www.youtube.com/@IkramTune1243" target="_blank">
+        <img src="https://images.unsplash.com/photo-1466442929976-97f336a657be?q=80&w=1974&auto=format&fit=crop">
+      </a>
+      <div class="card-content">
+        <h3>ইসলামি সুর</h3>
+        <p>শান্তিময় হৃদয়ছোঁয়া ইসলামিক গজল।</p>
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Gojol
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <a href="https://www.youtube.com/@IkramTune1243" target="_blank">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1974&auto=format&fit=crop">
+      </a>
+      <div class="card-content">
+        <h3>নূরের পথ</h3>
+        <p>ঈমান জাগানো ইসলামিক পরিবেশনা।</p>
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Gojol
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+<div style="text-align:center; margin-top:40px;">
+<button class="btn" onclick="closeGojolPage()">Back Home</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="singer">
+
+  <div class="slider-header">
+
+    <div class="title" style="margin-bottom:0; text-align:left;">
+
+    <h2>Our Singers</h2>
+
+    <p>
+      আমাদের জনপ্রিয় ইসলামিক গজল শিল্পীবৃন্দ
+    </p>
+
+  </div>
+
+  <button class="arrow-btn" onclick="openSingerPage()">
+    >
+  </button>
+
+</div>
+
+  <div class="cards" id="singerContainer">
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop">
+
+      <div class="card-content">
+
+        <h3>Ikram Hossain</h3>
+
+        <p>
+          হৃদয় ছুঁয়ে যাওয়া ইসলামিক গজল ও নাশিদ পরিবেশন করেন।
+        </p>
+
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Singer
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="section" id="singerPage" style="display:none; min-height:100vh;">
+
+<h2 style="text-align:center; color:#f6d365; margin-bottom:40px; font-size:45px;">All Singers</h2>
+
+<div class="cards" id="moreSinger">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?q=80&w=1974&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Rahat Islam</h3>
+        <p>মিষ্টি কণ্ঠে ইসলামিক গজল পরিবেশন করেন।</p>
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Singer
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?q=80&w=1974&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Saif Mahmud</h3>
+        <p>নাশিদ ও ইসলামিক সুরে জনপ্রিয়।</p>
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Singer
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+<div style="text-align:center; margin-top:40px;">
+<button class="btn" onclick="closeSingerPage()">Back Home</button>
+</div>
+
+</div>
+
+<div style="text-align:center; margin-top:60px;">
+
+    <button class="btn" onclick="toggleAddBox()" id="toggleBtn">
+      + Add Singer
+    </button>
+
+  </div>
+
+  <div class="add-box" id="addBox" style="display:none;">
+
+    <h3>Add New Singer</h3>
+
+    <div class="input-box">
+      <input type="text" id="name" placeholder="Singer Name">
+    </div>
+
+    <div class="input-box">
+      <textarea id="desc" placeholder="Singer Description"></textarea>
+    </div>
+
+    <div class="input-box">
+      <input type="file" id="image" class="file-input" accept="image/*">
+    </div>
+
+    <button class="btn" onclick="addSinger()">
+      Add Singer
+    </button>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="youtube">
+
+    <h2>Join Ikram Tune</h2>
+
+    <p>
+      প্রতিদিন নতুন ইসলামিক গজল শুনতে এখনই আমাদের চ্যানেলে যুক্ত হন।
+    </p>
+
+    <div class="button-group">
+
+      <a href="https://www.youtube.com/@IkramTune1243"
+         target="_blank"
+         class="btn">
+         Visit YouTube
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2025 Ikram Tune | All Rights Reserved
+</footer>
+
+<script>
+
+function openGojolPage(){
+  document.getElementById('gojolContainer').style.display = 'none';
+  document.getElementById('gojolPage').style.display = 'block';
+  document.getElementById('gojolPage').scrollIntoView({behavior:'smooth'});
+}
+
+function closeGojolPage(){
+  document.getElementById('gojolPage').style.display = 'none';
+  document.getElementById('gojolContainer').style.display = 'grid';
+}
+
+function openSingerPage(){
+  document.getElementById('singerContainer').style.display = 'none';
+  document.getElementById('singerPage').style.display = 'block';
+  document.getElementById('singerPage').scrollIntoView({behavior:'smooth'});
+}
+
+function closeSingerPage(){
+  document.getElementById('singerPage').style.display = 'none';
+  document.getElementById('singerContainer').style.display = 'grid';
+}
+
+function toggleMoreSinger(){
+
+  let moreSinger = document.getElementById('moreSinger');
+
+  if(moreSinger.style.display === 'none' || moreSinger.style.display === ''){
+    moreSinger.style.display = 'grid';
+  }else{
+    moreSinger.style.display = 'none';
+  }
+}
+
+function deleteSinger(button){
+  let card = button.closest('.card');
+  card.remove();
+}
+
+function toggleAddBox(){
+
+  let addBox = document.getElementById('addBox');
+  let toggleBtn = document.getElementById('toggleBtn');
+
+  if(addBox.style.display === 'none' || addBox.style.display === ''){
+    addBox.style.display = 'block';
+    toggleBtn.innerHTML = 'Close';
+  }else{
+    addBox.style.display = 'none';
+    toggleBtn.innerHTML = '+ Add Singer';
+  }
+}
+
+function toggleGojolBox(){
+
+  let gojolBox = document.getElementById('gojolBox');
+  let gojolToggleBtn = document.getElementById('gojolToggleBtn');
+
+  if(gojolBox.style.display === 'none' || gojolBox.style.display === ''){
+    gojolBox.style.display = 'block';
+    gojolToggleBtn.innerHTML = 'Close';
+  }else{
+    gojolBox.style.display = 'none';
+    gojolToggleBtn.innerHTML = '+ Add Gojol';
+  }
+}
+
+function addSinger(){
+
+  let name = document.getElementById('name').value;
+  let desc = document.getElementById('desc').value;
+  let imageInput = document.getElementById('image');
+
+  if(name === '' || desc === '' || imageInput.files.length === 0){
+    alert('সব তথ্য পূরণ করুন');
+    return;
+  }
+
+  let file = imageInput.files[0];
+  let reader = new FileReader();
+
+  reader.onload = function(e){
+
+    let mainContainer = document.getElementById('singerContainer');
+    let otherContainer = document.getElementById('moreSinger');
+
+    let card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <img src="${e.target.result}">
+      <div class="card-content">
+        <h3>${name}</h3>
+        <p>${desc}</p>
+        <button class="btn delete-btn" onclick="deleteSinger(this)">
+          Delete Singer
+        </button>
+      </div>
+    `;
+
+    if(mainContainer.children.length < 3){
+      mainContainer.appendChild(card);
+    }else{
+      otherContainer.appendChild(card);
+    }
+  };
+
+  reader.readAsDataURL(file);
+
+  document.getElementById('name').value = '';
+  document.getElementById('desc').value = '';
+  document.getElementById('image').value = '';
+}
+
+function getYoutubeId(url){
+
+  const videoId = url.split('v=')[1] || url.split('youtu.be/')[1];
+
+  if(videoId){
+    return videoId.split('&')[0];
+  }
+
+  return '';
+}
+
+function addGojol(){
+
+  let title = document.getElementById('gojolTitle').value;
+  let desc = document.getElementById('gojolDesc').value;
+  let videoLink = document.getElementById('gojolVideo').value;
+
+  if(title === '' || desc === '' || videoLink === ''){
+    alert('সব তথ্য পূরণ করুন');
+    return;
+  }
+
+  let mainContainer = document.getElementById('gojolContainer');
+  let otherContainer = document.getElementById('moreGojol');
+
+  let card = document.createElement('div');
+  card.className = 'card';
+
+  card.innerHTML = `
+    <a href="${videoLink}" target="_blank">
+      <img src="https://img.youtube.com/vi/${getYoutubeId(videoLink)}/hqdefault.jpg">
+    </a>
+    <div class="card-content">
+      <h3>${title}</h3>
+      <p>${desc}</p>
+      <button class="btn delete-btn" onclick="deleteSinger(this)">
+        Delete Gojol
+      </button>
+    </div>
+  `;
+
+  if(mainContainer.children.length < 3){
+    mainContainer.appendChild(card);
+  }else{
+    otherContainer.appendChild(card);
+  }
+
+  document.getElementById('gojolTitle').value = '';
+  document.getElementById('gojolDesc').value = '';
+  document.getElementById('gojolVideo').value = '';
+}
+
+</script>
+
+</body>
+</html>
